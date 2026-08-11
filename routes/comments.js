@@ -1,0 +1,13 @@
+const express = require('express');
+const router = express.Router();
+const commentsController = require('../controllers/comments');
+const { commentValidationRules, validateComment } = require('../validators/commentValidator');
+const { isAuthenticated } = require('../middleware/authenticate');
+
+router.get('/', commentsController.getAllComments);
+router.get('/:id', commentsController.getSingleComment);
+router.post('/', isAuthenticated, commentValidationRules, validateComment, commentsController.createComment);
+router.put('/:id', isAuthenticated, commentValidationRules, validateComment, commentsController.updateComment);
+router.delete('/:id', isAuthenticated, commentsController.deleteComment);
+
+module.exports = router;

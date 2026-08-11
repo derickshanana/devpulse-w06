@@ -1,0 +1,110 @@
+### =====================
+### LOCAL
+### =====================
+
+### Get all posts
+GET http://localhost:3000/posts
+
+### Get post by id
+GET http://localhost:3000/posts/PUT_A_REAL_POST_ID_HERE
+
+### Create a post (valid) - requires login first via browser at /login
+POST http://localhost:3000/posts
+content-type: application/json
+
+{
+  "title": "Test Post",
+  "content": "Some content here.",
+  "authorId": "PUT_A_REAL_USER_ID_HERE",
+  "categoryId": "PUT_A_REAL_CATEGORY_ID_HERE",
+  "tags": ["testing"],
+  "likesCount": 0
+}
+
+### Create a post (INVALID - missing fields, should return 400)
+POST http://localhost:3000/posts
+content-type: application/json
+
+{
+  "title": "Missing stuff"
+}
+
+### Create a post while NOT logged in (should return 401)
+POST http://localhost:3000/posts
+content-type: application/json
+
+{
+  "title": "Should be rejected",
+  "content": "test",
+  "authorId": "PUT_A_REAL_USER_ID_HERE",
+  "categoryId": "PUT_A_REAL_CATEGORY_ID_HERE"
+}
+
+### Update a post
+PUT http://localhost:3000/posts/PUT_A_REAL_POST_ID_HERE
+content-type: application/json
+
+{
+  "title": "Updated Test Post",
+  "content": "Updated content.",
+  "authorId": "PUT_A_REAL_USER_ID_HERE",
+  "categoryId": "PUT_A_REAL_CATEGORY_ID_HERE",
+  "tags": ["testing", "updated"],
+  "likesCount": 3
+}
+
+### Delete a post
+DELETE http://localhost:3000/posts/PUT_A_REAL_POST_ID_HERE
+
+### Get all comments
+GET http://localhost:3000/comments
+
+### Get comment by id
+GET http://localhost:3000/comments/PUT_A_REAL_COMMENT_ID_HERE
+
+### Create a comment (valid)
+POST http://localhost:3000/comments
+content-type: application/json
+
+{
+  "postId": "PUT_A_REAL_POST_ID_HERE",
+  "authorId": "PUT_A_REAL_USER_ID_HERE",
+  "content": "Nice post!"
+}
+
+### Update a comment
+PUT http://localhost:3000/comments/PUT_A_REAL_COMMENT_ID_HERE
+content-type: application/json
+
+{
+  "postId": "PUT_A_REAL_POST_ID_HERE",
+  "authorId": "PUT_A_REAL_USER_ID_HERE",
+  "content": "Updated comment text."
+}
+
+### Delete a comment
+DELETE http://localhost:3000/comments/PUT_A_REAL_COMMENT_ID_HERE
+
+
+### =====================
+### PRODUCTION (Render)
+### =====================
+
+### Get all posts
+GET https://YOUR-APP-NAME.onrender.com/posts
+
+### Get all comments
+GET https://YOUR-APP-NAME.onrender.com/comments
+
+### Create a post (log in via browser first at /login)
+POST https://YOUR-APP-NAME.onrender.com/posts
+content-type: application/json
+
+{
+  "title": "Production Test Post",
+  "content": "Testing on Render.",
+  "authorId": "PUT_A_REAL_USER_ID_HERE",
+  "categoryId": "PUT_A_REAL_CATEGORY_ID_HERE",
+  "tags": ["render-test"],
+  "likesCount": 0
+}
