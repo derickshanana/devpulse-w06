@@ -6,7 +6,7 @@ const doc = {
     description:
       'CSE 341 Final Project - Social blogging platform API. Week 06: all four collections (Users, Categories, Posts, Comments) with full CRUD, validation, error handling, and Google OAuth-protected write routes.'
   },
-  host: 'YOUR-APP-NAME.onrender.com',
+  host: 'devpulse-w06.onrender.com',
   schemes: ['https']
 };
 
